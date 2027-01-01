@@ -1,6 +1,6 @@
-# DermaVision — Skin Disease Classification
+# DermaVision — Klasifikasi Penyakit Kulit
 
-**Deep Learning-Based Skin Disease Classification Using Convolutional Neural Networks, Transfer Learning, and Vision Transformers**
+**Aplikasi Klasifikasi Penyakit Kulit Berbasis Deep Learning Menggunakan Convolutional Neural Network, Transfer Learning, dan Vision Transformer**
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C)
@@ -8,139 +8,172 @@
 ![Computer Vision](https://img.shields.io/badge/Computer%20Vision-Image%20Classification-green)
 ![Purpose](https://img.shields.io/badge/Purpose-Academic%20Research-blueviolet)
 
-## Overview
+## 1. Gambaran Umum
 
-**DermaVision** is a deep learning-based web application designed to classify skin disease images into eight different categories.
+**DermaVision** merupakan aplikasi berbasis web yang memanfaatkan teknologi Deep Learning dan Computer Vision untuk melakukan klasifikasi citra penyakit kulit ke dalam delapan kategori penyakit.
 
-This project was developed as a final project for a Computer Vision course. It explores various deep learning approaches, including custom Convolutional Neural Networks (CNNs), Transfer Learning, Vision Transformers (ViTs), and dermatology-specific foundation models.
+Proyek ini dikembangkan sebagai tugas akhir mata kuliah Computer Vision dengan tujuan mengeksplorasi, mengimplementasikan, dan membandingkan berbagai metode Deep Learning dalam menyelesaikan permasalahan klasifikasi citra dermatologi.
 
-The project covers the complete machine learning workflow, from exploratory data analysis and dataset preprocessing to model development, performance evaluation, and application implementation.
+Pengembangan proyek mencakup keseluruhan tahapan penelitian, mulai dari Exploratory Data Analysis (EDA), pembersihan dataset, preprocessing citra, pengembangan model, evaluasi performa, hingga implementasi model ke dalam aplikasi berbasis web.
 
-The final application integrates the best-performing model, **PanDerm Base**, through an interactive Streamlit interface.
+Berdasarkan 12 eksperimen yang telah dilakukan, **PanDerm Base** dipilih sebagai model akhir karena menghasilkan performa klasifikasi terbaik. Model tersebut kemudian diintegrasikan ke dalam aplikasi DermaVision menggunakan Streamlit.
 
-## Application Features
+## 2. Fitur Aplikasi
 
-- Skin disease image classification.
-- Image upload through a web-based interface.
-- Automatic image preprocessing.
-- Prediction using a fine-tuned dermatology foundation model.
-- Classification into eight skin disease categories.
-- Interactive and user-friendly Streamlit interface.
-- Local model inference.
+- Klasifikasi citra penyakit kulit.
+- Pengunggahan gambar melalui antarmuka berbasis web.
+- Preprocessing citra secara otomatis.
+- Prediksi menggunakan model PanDerm hasil fine-tuning.
+- Klasifikasi terhadap delapan kategori penyakit kulit.
+- Penyajian hasil prediksi model.
+- Antarmuka interaktif dan mudah digunakan.
+- Proses inference model secara lokal.
 
-## Skin Disease Categories
+## 3. Kategori Penyakit Kulit
 
-| No. | Category |
-|---|---|
-| 1 | Acne |
-| 2 | Actinic Keratosis |
-| 3 | Eczema |
-| 4 | Psoriasis |
-| 5 | Skin Cancer |
-| 6 | Tinea |
-| 7 | Vitiligo |
-| 8 | Warts |
+DermaVision mampu melakukan klasifikasi terhadap delapan kategori berikut:
 
-## Project Workflow
+| No. | Kategori | Keterangan |
+|---|---|---|
+| 1 | Acne | Jerawat |
+| 2 | Actinic Keratosis | Keratosis aktinik |
+| 3 | Eczema | Eksim |
+| 4 | Psoriasis | Psoriasis |
+| 5 | Skin Cancer | Kanker kulit |
+| 6 | Tinea | Infeksi jamur dermatofita |
+| 7 | Vitiligo | Gangguan pigmentasi kulit |
+| 8 | Warts | Kutil |
+
+## 4. Alur Pengembangan Proyek
 
 ```mermaid
 flowchart TD
-    A[Original Dataset] --> B[Exploratory Data Analysis]
-    B --> C[Data Cleaning and Deduplication]
-    C --> D[Class Selection]
-    D --> E[Image Preprocessing]
-    E --> F[Train Validation Test Split]
-    F --> G[Model Experiments]
-    G --> H[Model Evaluation]
-    H --> I[Best Model Selection]
-    I --> J[DermaVision Application]
+    A[Dataset Awal] --> B[Exploratory Data Analysis]
+    B --> C[Pembersihan Data dan Deteksi Duplikasi]
+    C --> D[Seleksi Kategori Penyakit]
+    D --> E[Preprocessing Citra]
+    E --> F[Pembagian Dataset]
+    F --> G[Eksperimen Model]
+    G --> H[Evaluasi Performa]
+    H --> I[Pemilihan Model Terbaik]
+    I --> J[Implementasi DermaVision]
 ```
 
-## Dataset
+## 5. Dataset
 
-The original dataset contains 15,444 images distributed across 22 skin disease categories.
+Dataset awal terdiri dari 15.444 citra yang terbagi ke dalam 22 kategori penyakit kulit.
 
-Following exploratory data analysis, duplicate detection, data cleaning, and class selection, a total of 6,451 images from eight selected categories were used for the classification experiments.
+Setelah melalui tahapan Exploratory Data Analysis, deteksi duplikasi, pembersihan data, dan seleksi kategori penyakit, diperoleh 6.451 citra dari delapan kategori yang digunakan dalam eksperimen klasifikasi.
 
-### Dataset Distribution
+### Distribusi Dataset
 
-| Skin Disease | Number of Images |
+| Kategori Penyakit | Jumlah Citra |
 |---|---:|
 | Acne | 647 |
 | Actinic Keratosis | 801 |
-| Eczema | 1,042 |
+| Eczema | 1.042 |
 | Psoriasis | 875 |
 | Skin Cancer | 750 |
 | Tinea | 983 |
 | Vitiligo | 738 |
 | Warts | 615 |
-| **Total** | **6,451** |
+| **Total** | **6.451** |
 
-### Dataset Splitting
+### Pembagian Dataset
 
-| Subset | Images | Proportion |
+| Subset | Jumlah Citra | Proporsi |
 |---|---:|---:|
-| Training | 4,515 | 70% |
+| Training | 4.515 | 70% |
 | Validation | 968 | 15% |
 | Testing | 968 | 15% |
-| **Total** | **6,451** | **100%** |
+| **Total** | **6.451** | **100%** |
 
-A fixed stratified dataset split was used to maintain consistent evaluation across model experiments.
+Pembagian dataset dilakukan menggunakan metode stratified split agar proporsi setiap kategori tetap terjaga pada masing-masing subset.
 
-## Model Development
+Pembagian dataset yang sama digunakan dalam eksperimen utama untuk menjaga konsistensi proses evaluasi dan perbandingan performa model.
 
-A total of 12 experiments were conducted to investigate different deep learning architectures and training strategies.
+### Preprocessing Citra
 
-| Experiment | Approach |
+Tahapan preprocessing yang diterapkan meliputi:
+
+- Konversi citra ke format RGB.
+- Penyesuaian ukuran citra menjadi 224 × 224 piksel.
+- Mempertahankan rasio aspek citra.
+- Penambahan padding untuk menyesuaikan dimensi citra.
+- Normalisasi sesuai kebutuhan model.
+- Augmentasi data pada tahapan pelatihan sesuai konfigurasi eksperimen.
+
+## 6. Eksperimen Model
+
+Sebanyak 12 eksperimen dilakukan untuk mengeksplorasi berbagai arsitektur dan pendekatan Deep Learning.
+
+| Eksperimen | Metode atau Arsitektur |
 |---|---|
-| Experiment 1–6 | Custom Convolutional Neural Networks (CNNs) |
-| Experiment 7–8 | EfficientNetB0 Transfer Learning |
-| Experiment 9 | SCIN and EfficientNet-based approach |
+| Experiment 1–6 | Custom Convolutional Neural Network (CNN) |
+| Experiment 7–8 | Transfer Learning EfficientNetB0 |
+| Experiment 9 | SCIN dan EfficientNet |
 | Experiment 10 | Derm Foundation |
 | Experiment 11 | Vision Transformer (ViT) |
 | Experiment 12 | PanDerm Base |
 
-The experiments investigate different approaches to feature learning, transfer learning, fine-tuning, and dermatology-specific visual representations.
+Eksperimen dilakukan untuk mempelajari pengaruh penggunaan arsitektur model, feature extraction, transfer learning, fine-tuning, serta penggunaan foundation model yang secara khusus dikembangkan untuk bidang dermatologi.
 
-## Model Performance
+Seluruh notebook EDA dan eksperimen tersedia pada folder [EDA & All Experiments Notebook](EDA%20%26%20All%20Experiments%20Notebook/).
 
-Selected experimental results:
+## 7. Hasil Evaluasi Model
 
-| Experiment | Model | Test Accuracy | Test Macro F1-Score |
+Berikut merupakan beberapa hasil eksperimen yang digunakan dalam perbandingan performa model.
+
+| Eksperimen | Model | Test Accuracy | Test Macro F1-Score |
 |---|---|---:|---:|
-| Experiment 8 | EfficientNetB0 | 77.79% | 78.61% |
-| Experiment 11 | Vision Transformer | 79.13% | 79.85% |
-| **Experiment 12** | **PanDerm Base** | **83.68%** | **84.35%** |
+| Experiment 8 | EfficientNetB0 | 77,79% | 78,61% |
+| Experiment 11 | Vision Transformer | 79,13% | 79,85% |
+| **Experiment 12** | **PanDerm Base** | **83,68%** | **84,35%** |
 
-### Best Performing Model
+### Model Terbaik — PanDerm Base
 
-**PanDerm Base — Experiment 12**
-
-| Evaluation Metric | Result |
+| Metrik Evaluasi | Hasil |
 |---|---:|
-| Test Accuracy | 83.68% |
-| Test Macro F1-Score | 84.35% |
-| Correct Predictions | 810 / 968 |
-| Best Validation Macro F1-Score | 85.26% |
-| Input Image Size | 224 × 224 |
-| Number of Classes | 8 |
+| Test Accuracy | 83,68% |
+| Test Macro F1-Score | 84,35% |
+| Best Validation Macro F1-Score | 85,26% |
+| Jumlah Prediksi Benar | 810 dari 968 citra |
+| Ukuran Input | 224 × 224 piksel |
+| Jumlah Kategori | 8 |
 
-PanDerm Base was selected as the final model for DermaVision based on its classification performance.
+PanDerm Base dipilih sebagai model akhir karena menghasilkan performa klasifikasi terbaik dari eksperimen yang telah dilakukan.
 
-## Application Architecture
+Model hasil Experiment 12 kemudian digunakan sebagai model utama pada aplikasi DermaVision.
+
+## 8. Arsitektur Aplikasi
 
 ```mermaid
-flowchart LR
-    A[Uploaded Image] --> B[Image Preprocessing]
-    B --> C[PanDerm Backbone]
-    C --> D[Classification Head]
-    D --> E[Class Prediction]
-    E --> F[Streamlit Interface]
+flowchart TD
+    A[Pengguna Mengunggah Citra] --> B[Preprocessing Citra]
+    B --> C[PanDerm Base]
+    C --> D[Ekstraksi Fitur]
+    D --> E[Classification Head]
+    E --> F[Hasil Prediksi]
+    F --> G[Antarmuka DermaVision]
 ```
 
-The application processes an uploaded skin image, extracts visual features using the PanDerm backbone, and generates a classification result through the trained classification head.
+Citra yang diunggah oleh pengguna akan melalui tahapan preprocessing sebelum dimasukkan ke dalam model PanDerm.
 
-## Repository Structure
+Model kemudian melakukan ekstraksi fitur visual dari citra tersebut. Fitur yang dihasilkan diteruskan ke classification head untuk menentukan kategori penyakit kulit berdasarkan hasil prediksi model.
+
+Hasil klasifikasi selanjutnya ditampilkan melalui antarmuka aplikasi Streamlit.
+
+## 9. Tampilan Aplikasi
+
+DermaVision menyediakan antarmuka berbasis web untuk melakukan pengunggahan citra dan menampilkan hasil klasifikasi penyakit kulit.
+
+Dokumentasi tampilan aplikasi akan ditambahkan pada bagian ini.
+
+## 10. Video Demonstrasi
+
+Video demonstrasi penggunaan aplikasi DermaVision akan ditambahkan pada bagian ini sebagai bagian dari pengumpulan tugas akhir mata kuliah Computer Vision.
+
+## 11. Struktur Repository
 
 ```text
 Skin-Disease-Computer-Vision-Experiment/
@@ -165,176 +198,219 @@ Skin-Disease-Computer-Vision-Experiment/
 └── README.md
 ```
 
-| File / Directory | Description |
+### Keterangan File dan Folder
+
+| File atau Folder | Keterangan |
 |---|---|
-| `.streamlit/` | Streamlit application configuration |
-| `assets/` | Application assets |
-| `EDA & All Experiments Notebook/` | Exploratory data analysis and model experiment notebooks |
-| `tests/` | Application testing files |
-| `vendor/` | Third-party model dependencies |
-| `weights/` | Trained model checkpoint directory |
-| `app.py` | Main Streamlit application |
-| `inference_engine.py` | Model loading and prediction pipeline |
-| `cli_predict.py` | Command-line prediction utility |
-| `check_checkpoint.py` | Model checkpoint verification |
-| `setup_panderm.py` | PanDerm source code setup |
-| `requirements.txt` | Required Python dependencies |
+| `.streamlit/` | Konfigurasi aplikasi Streamlit |
+| `assets/` | Aset pendukung tampilan aplikasi |
+| `EDA & All Experiments Notebook/` | Notebook EDA dan seluruh eksperimen model |
+| `tests/` | File pengujian aplikasi |
+| `vendor/` | Direktori dependensi pihak ketiga |
+| `weights/` | Direktori penyimpanan checkpoint model |
+| `app.py` | Program utama aplikasi DermaVision |
+| `inference_engine.py` | Proses pemuatan model dan inference |
+| `cli_predict.py` | Prediksi melalui command-line interface |
+| `check_checkpoint.py` | Pemeriksaan checkpoint model |
+| `setup_panderm.py` | Persiapan source code PanDerm |
+| `requirements.txt` | Daftar dependensi Python |
+| `README.md` | Dokumentasi utama proyek |
 
-## Installation
+## 12. Instalasi dan Persiapan Aplikasi
 
-### 1. Clone the Repository
+### Tahap 1 — Clone Repository
+
+Pastikan Git dan Python telah terinstal pada komputer.
+
+Jalankan perintah berikut melalui terminal atau Command Prompt:
 
 ```bash
 git clone https://github.com/hudawattuqa/Skin-Disease-Computer-Vision-Experiment.git
 ```
 
-Navigate to the project directory:
+Masuk ke direktori proyek:
 
 ```bash
 cd Skin-Disease-Computer-Vision-Experiment
 ```
 
-### 2. Create a Virtual Environment
+### Tahap 2 — Membuat Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the virtual environment.
+Aktifkan virtual environment.
 
-Windows:
+Untuk Windows:
 
 ```bash
 .venv\Scripts\activate
 ```
 
-Linux / macOS:
+Untuk Linux atau macOS:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### Tahap 3 — Instalasi Dependensi
+
+Instal seluruh library yang dibutuhkan menggunakan perintah berikut:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Set Up PanDerm
+### Tahap 4 — Persiapan Source Code PanDerm
+
+Jalankan script berikut untuk mempersiapkan source code PanDerm yang dibutuhkan oleh aplikasi:
 
 ```bash
 python setup_panderm.py
 ```
 
-For additional information, see the [Vendor Documentation](vendor/README.md).
+Informasi lebih lanjut tersedia pada [Dokumentasi Vendor](vendor/README.md).
 
-### 5. Prepare the Model Checkpoint
+### Tahap 5 — Persiapan Checkpoint Model
 
-The application requires the following trained model checkpoint:
+Aplikasi membutuhkan checkpoint model hasil fine-tuning Experiment 12 dengan nama:
 
 ```text
-weights/ft_best_state.pt
+ft_best_state.pt
 ```
 
-The fine-tuned checkpoint is not publicly distributed due to the licensing restrictions of the original PanDerm model.
+Checkpoint harus ditempatkan pada direktori berikut:
 
-An authorized checkpoint must be available before running model inference.
+```text
+weights/
+├── README.md
+└── ft_best_state.pt
+```
 
-For additional information, see the [Model Weights Documentation](weights/README.md).
+Checkpoint model tidak didistribusikan secara publik untuk menghormati ketentuan lisensi model PanDerm.
 
-### 6. Verify the Model Checkpoint
+Checkpoint yang diperoleh atau dihasilkan secara sah diperlukan agar proses inference dapat dijalankan.
+
+Informasi lebih lanjut tersedia pada [Dokumentasi Model Weights](weights/README.md).
+
+### Tahap 6 — Pemeriksaan Checkpoint
+
+Setelah checkpoint dan source code PanDerm tersedia, jalankan perintah berikut:
 
 ```bash
 python check_checkpoint.py
 ```
 
-### 7. Run DermaVision
+Tahapan ini digunakan untuk memeriksa checkpoint sebelum menjalankan aplikasi.
+
+### Tahap 7 — Menjalankan Aplikasi
+
+Jalankan aplikasi DermaVision menggunakan perintah berikut:
 
 ```bash
 streamlit run app.py
 ```
 
-Open the application in your browser using the local address displayed in the terminal, typically:
+Setelah aplikasi berhasil dijalankan, buka alamat lokal yang ditampilkan pada terminal, biasanya:
 
 ```text
 http://localhost:8501
 ```
 
-## How to Use DermaVision
+## 13. Cara Penggunaan Aplikasi
 
-1. Launch the Streamlit application.
-2. Upload an image of a skin condition.
-3. Allow the application to preprocess the uploaded image.
-4. Perform classification using the trained PanDerm model.
-5. View the predicted skin disease category and available prediction information.
+### Langkah 1 — Membuka Aplikasi
 
-The application is intended to demonstrate the implementation of deep learning for dermatological image classification.
+Jalankan aplikasi DermaVision dan buka halaman aplikasi melalui browser.
 
-## Application Preview
+### Langkah 2 — Mengunggah Citra
 
-Screenshots of the DermaVision application will be provided in this section.
+Unggah gambar penyakit atau kondisi kulit melalui fitur pengunggahan gambar yang tersedia pada aplikasi.
 
-## Video Demonstration
+### Langkah 3 — Preprocessing Citra
 
-A video demonstration of DermaVision will be provided as part of the Computer Vision course submission.
+Aplikasi akan melakukan preprocessing terhadap citra yang diunggah agar sesuai dengan format input yang dibutuhkan oleh model.
 
-## Technologies Used
+### Langkah 4 — Klasifikasi Citra
 
-- Python
-- PyTorch
-- TensorFlow / Keras
-- Streamlit
-- Scikit-learn
-- NumPy
-- Pandas
-- Matplotlib
-- OpenCV
-- Pillow
-- Convolutional Neural Networks
-- Transfer Learning
-- Vision Transformers
-- PanDerm Foundation Model
+Model PanDerm akan melakukan ekstraksi fitur dan klasifikasi terhadap citra yang telah diproses.
 
-## Academic Purpose
+### Langkah 5 — Melihat Hasil Prediksi
 
-This repository was developed exclusively for academic and educational purposes as a final project for a Computer Vision course.
+Pengguna dapat melihat kategori penyakit kulit yang diprediksi oleh model beserta informasi hasil prediksi yang tersedia pada aplikasi.
 
-The main objectives of this project are to:
+## 14. Teknologi yang Digunakan
 
-- Apply computer vision techniques to dermatological image classification.
-- Understand the importance of dataset quality and preprocessing.
-- Investigate different deep learning architectures.
-- Compare model performance using consistent evaluation procedures.
-- Explore dermatology-specific foundation models.
-- Implement a trained deep learning model in an interactive application.
+| Teknologi | Kegunaan |
+|---|---|
+| Python | Bahasa pemrograman utama |
+| PyTorch | Pengembangan dan inference model Deep Learning |
+| TensorFlow / Keras | Pengembangan model pada eksperimen |
+| Streamlit | Pengembangan aplikasi berbasis web |
+| Scikit-learn | Pengolahan data dan evaluasi model |
+| NumPy | Komputasi numerik |
+| Pandas | Pengolahan dan analisis data |
+| Matplotlib | Visualisasi data dan hasil eksperimen |
+| OpenCV | Pengolahan citra |
+| Pillow | Pemrosesan citra |
+| CNN | Ekstraksi fitur dan klasifikasi citra |
+| Transfer Learning | Pemanfaatan model pretrained |
+| Vision Transformer | Pemodelan representasi visual berbasis attention |
+| PanDerm | Foundation model khusus dermatologi |
 
-## License and Third-Party Attribution
+## 15. Tujuan Akademik
 
-This project incorporates PanDerm as a third-party foundation model.
+Proyek DermaVision dikembangkan secara khusus untuk memenuhi tugas akhir mata kuliah Computer Vision.
 
-The original PanDerm model and associated code are released under the **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0)** and are intended for non-commercial academic research with proper attribution.
+Tujuan pengembangan proyek ini meliputi:
 
-- Original PanDerm repository: [SiyuanYan1/PanDerm](https://github.com/SiyuanYan1/PanDerm)
-- Original license: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+- Mengimplementasikan konsep Computer Vision dalam permasalahan klasifikasi citra penyakit kulit.
+- Memahami pengaruh kualitas dataset terhadap performa model.
+- Menerapkan Exploratory Data Analysis dan preprocessing citra.
+- Mengembangkan dan membandingkan berbagai arsitektur Deep Learning.
+- Mempelajari penerapan Transfer Learning dan Fine-Tuning.
+- Mengeksplorasi penggunaan foundation model khusus dermatologi.
+- Melakukan evaluasi performa model secara sistematis.
+- Mengimplementasikan model terbaik ke dalam aplikasi berbasis web.
 
-All credit for the original PanDerm model, architecture, pretrained weights, and associated source code belongs to its respective authors and contributors.
+Proyek ini tidak dikembangkan untuk kepentingan komersial.
 
-The fine-tuned PanDerm checkpoint is not publicly distributed through this repository.
+## 16. Lisensi dan Atribusi
 
-DermaVision is an independent academic project and is not officially affiliated with the PanDerm authors.
+Proyek ini menggunakan PanDerm sebagai foundation model pihak ketiga.
 
-## Medical Disclaimer
+Model PanDerm beserta source code terkait dirilis menggunakan lisensi **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)** dan diperuntukkan bagi penelitian akademik nonkomersial dengan atribusi yang sesuai.
 
-DermaVision is an academic computer vision project and is not a clinically validated medical device.
+- Repository resmi: [SiyuanYan1/PanDerm](https://github.com/SiyuanYan1/PanDerm)
+- Lisensi: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-The classification results are intended for educational and research purposes only. They must not be used as a substitute for professional medical diagnosis, treatment, or consultation.
+Seluruh hak dan kredit atas arsitektur, pretrained weights, serta source code asli PanDerm merupakan milik penulis dan kontributor PanDerm.
 
-## Acknowledgements
+Checkpoint hasil fine-tuning PanDerm tidak didistribusikan secara publik melalui repository ini.
 
-Special thanks to the Computer Vision course lecturer, the dataset providers, the PanDerm research team, and the open-source community for their contributions to the development of this project.
+DermaVision merupakan proyek akademik independen dan tidak memiliki afiliasi resmi dengan tim pengembang PanDerm.
+
+## 17. Disclaimer
+
+DermaVision merupakan aplikasi yang dikembangkan untuk kepentingan akademik, pendidikan, dan penelitian.
+
+Aplikasi ini belum melalui proses validasi klinis dan bukan merupakan perangkat diagnosis medis.
+
+Hasil prediksi yang diberikan oleh aplikasi tidak dapat digunakan sebagai pengganti diagnosis, pemeriksaan, konsultasi, maupun penanganan medis oleh tenaga kesehatan profesional.
+
+## 18. Ucapan Terima Kasih
+
+Ucapan terima kasih disampaikan kepada:
+
+- Dosen pengampu mata kuliah Computer Vision.
+- Penyedia dataset penyakit kulit.
+- Tim peneliti dan pengembang PanDerm.
+- Pengembang library dan framework yang digunakan dalam proyek ini.
+- Komunitas open-source yang mendukung perkembangan teknologi Computer Vision dan Deep Learning.
 
 ---
 
 **DermaVision — Computer Vision Final Project**
 
-Developed for non-commercial academic and educational purposes.
+Dikembangkan untuk kepentingan akademik, pendidikan, dan penelitian nonkomersial.
