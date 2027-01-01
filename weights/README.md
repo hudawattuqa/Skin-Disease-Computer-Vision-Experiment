@@ -1,74 +1,34 @@
 # Model Weights
 
-This directory stores the trained model checkpoint used by
-DermaVision for skin disease classification.
+This directory stores the fine-tuned PanDerm Base checkpoint
+used by DermaVision.
 
 ## Model Information
 
-| Property | Description |
-|---|---|
-| Model | PanDerm Base |
-| Architecture | Vision Transformer (ViT) |
-| Experiment | Experiment 12 |
-| Training Method | Feature Extraction and Partial Fine-Tuning |
-| Input Size | 224 × 224 |
-| Number of Classes | 8 |
-| Test Accuracy | 83.68% |
-| Test Macro Precision | 84.70% |
-| Test Macro Recall | 84.28% |
-| Test Macro F1-Score | 84.35% |
+- Model: PanDerm Base
+- Experiment: Experiment 12
+- Number of Classes: 8
+- Test Accuracy: 83.68%
+- Test Macro F1-Score: 84.35%
 
-## Download Checkpoint
+## Checkpoint
 
-The model checkpoint is hosted on Google Drive due to
-GitHub's standard file size limitations.
+The expected checkpoint file is:
 
-[Download ft_best_state.pt](https://drive.google.com/file/d/1m2E0GHeAwv4IQLSArfTIbRYBjy5VZnUE/view?usp=sharing)
+`weights/ft_best_state.pt`
 
-After downloading, place the checkpoint in this directory
-without changing its filename.
+The checkpoint is stored privately and is not publicly
+distributed due to the original PanDerm licensing terms.
 
-The expected directory structure is:
+## Academic Purpose
 
-```text
-weights/
-├── README.md
-└── ft_best_state.pt
-```
+This project was developed exclusively as a final project
+for a Computer Vision course, for non-commercial
+academic purposes.
 
-## Verify Checkpoint
+## Attribution and License
 
-From the project root directory, run:
+- Original model: [PanDerm](https://github.com/SiyuanYan1/PanDerm)
+- License: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-```bash
-python check_checkpoint.py
-```
-
-Make sure all required dependencies and the PanDerm source
-code have been installed before running the verification.
-
-## Run the Application
-
-```bash
-streamlit run app.py
-```
-
-## Classification Classes
-
-- Acne
-- Actinic Keratosis
-- Eczema
-- Psoriasis
-- Skin Cancer
-- Tinea
-- Vitiligo
-- Warts
-
-## Disclaimer
-
-This model was developed for academic and research purposes.
-Its predictions are not intended to replace professional
-medical diagnosis.
-
-Use and redistribution of the checkpoint must comply with
-the original PanDerm licensing and usage terms.
+This application is not intended for clinical diagnosis.
